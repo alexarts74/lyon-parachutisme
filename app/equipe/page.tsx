@@ -19,26 +19,35 @@ export default function Equipe() {
         title="NOTRE ÉQUIPE"
         subtitle="Des passionnés de parachutisme à votre service. Plus de 30 ans d'expérience pour vous faire vivre une aventure inoubliable."
         backgroundImage="/images/hero-equipe.jpg"
+        variant="subpage"
       />
 
-      {categories.map((cat) => {
+      {categories.map((cat, catIndex) => {
         const members = teamMembers.filter((m) => m.category === cat.key);
+        const isDark = catIndex % 2 === 1;
+
         return (
-          <section
-            key={cat.key}
-            className={`py-24 px-6 ${
-              categories.indexOf(cat) % 2 === 1 ? "bg-gray-50" : ""
-            }`}
-          >
-            <div className="mx-auto max-w-7xl">
-              <SectionHeading title={cat.label} />
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {members.map((member, i) => (
-                  <TeamMemberCard key={member.name} {...member} index={i} />
-                ))}
+          <div key={cat.key}>
+            <section
+              className={`py-24 px-6 ${
+                isDark
+                  ? "bg-gradient-to-br from-slate-900 to-slate-950"
+                  : ""
+              }`}
+            >
+              <div className="mx-auto max-w-7xl">
+                <SectionHeading
+                  title={cat.label}
+                  variant={isDark ? "dark" : "light"}
+                />
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {members.map((member, i) => (
+                    <TeamMemberCard key={member.name} {...member} index={i} />
+                  ))}
+                </div>
               </div>
-            </div>
-          </section>
+            </section>
+          </div>
         );
       })}
     </main>

@@ -8,6 +8,7 @@ interface ScrollRevealProps {
   className?: string;
   delay?: number;
   direction?: "up" | "down" | "left" | "right";
+  variant?: "default" | "scale" | "blur";
 }
 
 const directionOffset = {
@@ -22,8 +23,37 @@ export default function ScrollReveal({
   className,
   delay = 0,
   direction = "up",
+  variant = "default",
 }: ScrollRevealProps) {
   const offset = directionOffset[direction];
+
+  if (variant === "scale") {
+    return (
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 0.6, delay, ease: "easeOut" }}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    );
+  }
+
+  if (variant === "blur") {
+    return (
+      <motion.div
+        initial={{ opacity: 0, filter: "blur(8px)" }}
+        whileInView={{ opacity: 1, filter: "blur(0px)" }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 0.6, delay, ease: "easeOut" }}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    );
+  }
 
   return (
     <motion.div

@@ -6,6 +6,15 @@ import { certifications, disciplines } from "@/lib/data";
 import { motion } from "framer-motion";
 import { Award, Zap } from "lucide-react";
 
+const disciplineColors: Record<string, string> = {
+  B1: "from-sky-500 to-sky-400",
+  B2: "from-sky-500 to-indigo-500",
+  B3: "from-indigo-500 to-indigo-400",
+  B4: "from-indigo-600 to-sky-500",
+  B5: "from-sky-600 to-indigo-600",
+  WS: "from-indigo-500 to-sky-400",
+};
+
 export default function BrevetsEtDisciplines() {
   return (
     <main>
@@ -13,6 +22,7 @@ export default function BrevetsEtDisciplines() {
         title="BREVETS & DISCIPLINES"
         subtitle="Progressez dans le parachutisme et découvrez les différentes disciplines de la chute libre."
         backgroundImage="/images/hero-brevets.jpeg"
+        variant="subpage"
       />
 
       {/* Certifications */}
@@ -23,8 +33,8 @@ export default function BrevetsEtDisciplines() {
             subtitle="Une progression structurée pour devenir un parachutiste confirmé"
           />
           <div className="relative">
-            {/* Progress line */}
-            <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-sky-600 via-sky-400 to-sky-200 md:left-1/2 md:-translate-x-0.5" />
+            {/* Gradient progress line */}
+            <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-sky-500 via-indigo-500 to-indigo-600 md:left-1/2 md:-translate-x-0.5" />
 
             {certifications.map((cert, i) => (
               <motion.div
@@ -40,7 +50,7 @@ export default function BrevetsEtDisciplines() {
                 }`}
               >
                 <div
-                  className={`absolute left-3 top-1 flex h-7 w-7 items-center justify-center rounded-full bg-sky-600 text-xs font-bold text-white md:top-1 ${
+                  className={`absolute left-3 top-1 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-sky-500 to-indigo-600 text-xs font-bold text-white shadow-lg shadow-sky-500/30 md:top-1 ${
                     i % 2 === 0
                       ? "md:left-auto md:right-[-14px]"
                       : "md:left-[-14px]"
@@ -52,13 +62,15 @@ export default function BrevetsEtDisciplines() {
                   <h3 className="mb-1 text-xl font-bold text-gray-900 font-heading">
                     {cert.name}
                   </h3>
-                  <p className="mb-3 text-sm text-sky-600">{cert.jumps}</p>
+                  <p className="mb-3 text-sm bg-gradient-to-r from-sky-500 to-indigo-500 bg-clip-text text-transparent font-medium">
+                    {cert.jumps}
+                  </p>
                   <p className="mb-4 text-gray-500">{cert.description}</p>
                   <div className={`flex flex-wrap gap-2 ${i % 2 === 0 ? "md:justify-end" : ""}`}>
                     {cert.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-full bg-sky-50 px-3 py-1 text-xs text-sky-700"
+                        className="rounded-full bg-gradient-to-r from-sky-50 to-indigo-50 px-3 py-1 text-xs text-sky-700 border border-sky-100"
                       >
                         {skill}
                       </span>
@@ -72,11 +84,12 @@ export default function BrevetsEtDisciplines() {
       </section>
 
       {/* Disciplines */}
-      <section className="py-24 px-6 bg-gray-50">
+      <section className="py-24 px-6 bg-gradient-to-br from-slate-900 to-slate-950">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             title="Les disciplines"
             subtitle="Le parachutisme offre une grande variété de disciplines, chacune avec ses spécificités"
+            variant="dark"
           />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {disciplines.map((disc, i) => (
@@ -87,20 +100,22 @@ export default function BrevetsEtDisciplines() {
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
                 whileHover={{ y: -4 }}
-                className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-colors hover:border-sky-200"
+                className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-6 transition-colors hover:bg-white/10"
               >
+                {/* Left colored border */}
+                <div className={`absolute top-0 left-0 bottom-0 w-1 bg-gradient-to-b ${disciplineColors[disc.code] || "from-sky-500 to-indigo-500"}`} />
                 <div className="mb-3 flex items-center gap-3">
-                  <div className="inline-flex rounded-lg bg-sky-100 p-2">
-                    <Zap className="h-5 w-5 text-sky-600" />
+                  <div className="inline-flex rounded-lg bg-white/10 p-2">
+                    <Zap className="h-5 w-5 text-sky-400" />
                   </div>
-                  <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-bold text-gray-600">
+                  <span className={`rounded-full bg-gradient-to-r ${disciplineColors[disc.code] || "from-sky-500 to-indigo-500"} px-3 py-1 text-xs font-bold text-white`}>
                     {disc.code}
                   </span>
                 </div>
-                <h3 className="mb-2 text-lg font-bold text-gray-900 font-heading">
+                <h3 className="mb-2 text-lg font-bold text-white font-heading">
                   {disc.name}
                 </h3>
-                <p className="text-sm text-gray-500">{disc.description}</p>
+                <p className="text-sm text-white/60">{disc.description}</p>
               </motion.div>
             ))}
           </div>

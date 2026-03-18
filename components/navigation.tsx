@@ -52,15 +52,17 @@ export default function Navigation() {
         transition={{ duration: 0.5 }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-white/90 backdrop-blur-lg border-b border-gray-200 shadow-sm"
+            ? "bg-slate-900/70 backdrop-blur-2xl border-b border-white/10 shadow-lg shadow-black/10"
             : "bg-transparent"
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           {/* Logo */}
-          <Link href="/" className={`text-xl font-extrabold tracking-wider font-heading ${scrolled ? "text-gray-900" : "text-white"}`}>
+          <Link href="/" className="text-xl font-extrabold tracking-wider font-heading text-white">
             LYON{" "}
-            <span className={scrolled ? "text-sky-600" : "text-sky-300"}>PARACHUTISME</span>
+            <span className="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">
+              PARACHUTISME
+            </span>
           </Link>
 
           {/* Desktop nav */}
@@ -73,11 +75,7 @@ export default function Navigation() {
                   onMouseEnter={() => setOpenDropdown(link.label)}
                   onMouseLeave={() => setOpenDropdown(null)}
                 >
-                  <button className={`flex items-center gap-1 text-sm font-medium transition-colors ${
-                    scrolled
-                      ? "text-gray-600 hover:text-gray-900"
-                      : "text-white/80 hover:text-white"
-                  }`}>
+                  <button className="flex items-center gap-1 text-sm font-medium text-white/70 transition-colors hover:text-white">
                     {link.label}
                     <ChevronDown className="h-4 w-4" />
                   </button>
@@ -88,13 +86,13 @@ export default function Navigation() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 8 }}
                         transition={{ duration: 0.2 }}
-                        className="absolute left-0 top-full mt-2 min-w-[200px] rounded-xl border border-gray-200 bg-white p-2 shadow-lg"
+                        className="absolute left-0 top-full mt-2 min-w-[200px] rounded-xl border border-white/10 bg-slate-900/90 backdrop-blur-xl p-2 shadow-xl"
                       >
                         {link.children.map((child) => (
                           <Link
                             key={child.href}
                             href={child.href}
-                            className="block rounded-lg px-4 py-2.5 text-sm text-gray-600 transition-colors hover:bg-gray-50 hover:text-gray-900"
+                            className="block rounded-lg px-4 py-2.5 text-sm text-white/70 transition-colors hover:bg-white/10 hover:text-white"
                           >
                             {child.label}
                           </Link>
@@ -107,11 +105,7 @@ export default function Navigation() {
                 <Link
                   key={link.label}
                   href={link.href!}
-                  className={`text-sm font-medium transition-colors ${
-                    scrolled
-                      ? "text-gray-600 hover:text-gray-900"
-                      : "text-white/80 hover:text-white"
-                  }`}
+                  className="text-sm font-medium text-white/70 transition-colors hover:text-white"
                 >
                   {link.label}
                 </Link>
@@ -119,7 +113,7 @@ export default function Navigation() {
             )}
             <Link
               href="/contact"
-              className="rounded-full bg-sky-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sky-700"
+              className="group relative rounded-full bg-gradient-to-r from-sky-500 to-indigo-600 px-6 py-2.5 text-sm font-semibold text-white transition-all hover:shadow-lg hover:shadow-sky-500/25"
             >
               Réserver
             </Link>
@@ -127,7 +121,7 @@ export default function Navigation() {
 
           {/* Mobile hamburger */}
           <button
-            className={`lg:hidden ${scrolled ? "text-gray-900" : "text-white"}`}
+            className="text-white lg:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
           >
             {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -143,13 +137,13 @@ export default function Navigation() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="fixed inset-0 z-40 bg-white lg:hidden"
+            className="fixed inset-0 z-40 bg-gradient-to-b from-slate-900 to-slate-950 lg:hidden"
           >
-            <div className="flex h-full flex-col items-center justify-center gap-6 p-6">
+            <div className="flex h-full flex-col items-center justify-center gap-8 p-6">
               {navLinks.map((link) =>
                 link.children ? (
-                  <div key={link.label} className="flex flex-col items-center gap-3">
-                    <span className="text-sm font-medium uppercase tracking-wider text-gray-400">
+                  <div key={link.label} className="flex flex-col items-center gap-4">
+                    <span className="text-sm font-medium uppercase tracking-wider text-white/30">
                       {link.label}
                     </span>
                     {link.children.map((child) => (
@@ -157,7 +151,7 @@ export default function Navigation() {
                         key={child.href}
                         href={child.href}
                         onClick={() => setMobileOpen(false)}
-                        className="text-xl font-semibold text-gray-900 transition-colors hover:text-sky-600"
+                        className="text-2xl font-semibold text-white transition-colors hover:text-sky-400"
                       >
                         {child.label}
                       </Link>
@@ -168,7 +162,7 @@ export default function Navigation() {
                     key={link.label}
                     href={link.href!}
                     onClick={() => setMobileOpen(false)}
-                    className="text-xl font-semibold text-gray-900 transition-colors hover:text-sky-600"
+                    className="text-2xl font-semibold text-white transition-colors hover:text-sky-400"
                   >
                     {link.label}
                   </Link>
@@ -177,7 +171,7 @@ export default function Navigation() {
               <Link
                 href="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="mt-4 rounded-full bg-sky-600 px-8 py-3 font-semibold text-white hover:bg-sky-700"
+                className="mt-4 rounded-full bg-gradient-to-r from-sky-500 to-indigo-600 px-8 py-3 text-lg font-semibold text-white hover:shadow-lg hover:shadow-sky-500/25"
               >
                 Réserver
               </Link>

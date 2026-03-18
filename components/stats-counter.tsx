@@ -66,10 +66,13 @@ export default function StatsCounter({
       transition={{ duration: 0.5, delay: index * 0.1 }}
       className="text-center"
     >
-      <div className="text-4xl font-extrabold text-sky-600 md:text-5xl font-heading">
-        <Counter value={value} suffix={suffix} />
+      <div className="relative inline-block">
+        <div className="absolute inset-0 bg-gradient-to-r from-sky-400/20 to-indigo-400/20 blur-2xl rounded-full" />
+        <div className="relative text-6xl font-extrabold md:text-7xl font-heading bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">
+          <Counter value={value} suffix={suffix} />
+        </div>
       </div>
-      <p className="mt-2 text-sm text-gray-500 uppercase tracking-wider">{label}</p>
+      <p className="mt-3 text-sm text-white/60 uppercase tracking-wider">{label}</p>
     </motion.div>
   );
 }

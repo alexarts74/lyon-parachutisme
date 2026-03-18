@@ -14,6 +14,7 @@ export default function Contact() {
         title="CONTACT & ACCÈS"
         subtitle="Contactez-nous pour réserver votre saut ou pour toute question. Notre équipe est à votre écoute."
         backgroundImage="/images/hero-contact.jpg"
+        variant="subpage"
       />
 
       {/* Contact info + form */}
@@ -26,7 +27,7 @@ export default function Contact() {
               <div className="space-y-6">
                 <ScrollReveal>
                   <div className="flex items-start gap-4">
-                    <div className="rounded-xl bg-sky-100 p-3 shrink-0">
+                    <div className="rounded-xl bg-gradient-to-br from-sky-100 to-indigo-100 p-3 shrink-0">
                       <Phone className="h-6 w-6 text-sky-600" />
                     </div>
                     <div>
@@ -43,7 +44,7 @@ export default function Contact() {
 
                 <ScrollReveal delay={0.1}>
                   <div className="flex items-start gap-4">
-                    <div className="rounded-xl bg-sky-100 p-3 shrink-0">
+                    <div className="rounded-xl bg-gradient-to-br from-sky-100 to-indigo-100 p-3 shrink-0">
                       <Mail className="h-6 w-6 text-sky-600" />
                     </div>
                     <div>
@@ -60,7 +61,7 @@ export default function Contact() {
 
                 <ScrollReveal delay={0.2}>
                   <div className="flex items-start gap-4">
-                    <div className="rounded-xl bg-sky-100 p-3 shrink-0">
+                    <div className="rounded-xl bg-gradient-to-br from-sky-100 to-indigo-100 p-3 shrink-0">
                       <MapPin className="h-6 w-6 text-sky-600" />
                     </div>
                     <div>
@@ -78,7 +79,7 @@ export default function Contact() {
 
                 <ScrollReveal delay={0.3}>
                   <div className="flex items-start gap-4">
-                    <div className="rounded-xl bg-sky-100 p-3 shrink-0">
+                    <div className="rounded-xl bg-gradient-to-br from-sky-100 to-indigo-100 p-3 shrink-0">
                       <Instagram className="h-6 w-6 text-sky-600" />
                     </div>
                     <div>
@@ -90,7 +91,7 @@ export default function Contact() {
                           href={contactInfo.instagram}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full bg-gray-100 px-4 py-2 text-sm text-gray-600 transition-colors hover:bg-sky-100 hover:text-sky-600"
+                          className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-50 to-indigo-50 px-4 py-2 text-sm text-gray-600 transition-colors hover:from-sky-100 hover:to-indigo-100 hover:text-sky-600 border border-sky-100"
                         >
                           <Instagram className="h-4 w-4" />
                           Instagram
@@ -99,7 +100,7 @@ export default function Contact() {
                           href={contactInfo.facebook}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full bg-gray-100 px-4 py-2 text-sm text-gray-600 transition-colors hover:bg-sky-100 hover:text-sky-600"
+                          className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-50 to-indigo-50 px-4 py-2 text-sm text-gray-600 transition-colors hover:from-sky-100 hover:to-indigo-100 hover:text-sky-600 border border-sky-100"
                         >
                           <Facebook className="h-4 w-4" />
                           Facebook
@@ -121,33 +122,33 @@ export default function Contact() {
       </section>
 
       {/* Directions */}
-      <section className="py-24 px-6 bg-gray-50">
+      <section className="py-24 px-6 bg-gradient-to-br from-slate-900 to-slate-950">
         <div className="mx-auto max-w-7xl">
-          <SectionHeading title="Comment venir" />
+          <SectionHeading title="Comment venir" variant="dark" />
           <div className="grid gap-8 md:grid-cols-2">
             <ScrollReveal>
-              <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
-                <div className="mb-4 inline-flex rounded-xl bg-sky-100 p-3">
-                  <Car className="h-6 w-6 text-sky-600" />
+              <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-8">
+                <div className="mb-4 inline-flex rounded-xl bg-white/10 p-3">
+                  <Car className="h-6 w-6 text-sky-400" />
                 </div>
-                <h3 className="mb-3 text-xl font-bold text-gray-900 font-heading">
+                <h3 className="mb-3 text-xl font-bold text-white font-heading">
                   En voiture
                 </h3>
-                <p className="text-gray-500 leading-relaxed">
+                <p className="text-white/60 leading-relaxed">
                   {contactInfo.directions.car}
                 </p>
               </div>
             </ScrollReveal>
 
             <ScrollReveal delay={0.15}>
-              <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
-                <div className="mb-4 inline-flex rounded-xl bg-sky-100 p-3">
-                  <Train className="h-6 w-6 text-sky-600" />
+              <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-8">
+                <div className="mb-4 inline-flex rounded-xl bg-white/10 p-3">
+                  <Train className="h-6 w-6 text-sky-400" />
                 </div>
-                <h3 className="mb-3 text-xl font-bold text-gray-900 font-heading">
+                <h3 className="mb-3 text-xl font-bold text-white font-heading">
                   En transports en commun
                 </h3>
-                <p className="text-gray-500 leading-relaxed">
+                <p className="text-white/60 leading-relaxed">
                   {contactInfo.directions.transport}
                 </p>
               </div>

@@ -19,11 +19,14 @@ export default function ContactForm() {
     setSubmitted(true);
   };
 
+  const inputStyles =
+    "w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 transition-all focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20";
+
   if (submitted) {
     return (
       <ScrollReveal>
         <div className="rounded-2xl border border-sky-200 bg-white p-8 text-center shadow-sm">
-          <div className="mx-auto mb-4 inline-flex rounded-full bg-sky-100 p-4">
+          <div className="mx-auto mb-4 inline-flex rounded-full bg-gradient-to-br from-sky-100 to-indigo-100 p-4">
             <Send className="h-8 w-8 text-sky-600" />
           </div>
           <h3 className="mb-2 text-xl font-bold text-gray-900 font-heading">Message envoyé !</h3>
@@ -54,7 +57,7 @@ export default function ContactForm() {
               onChange={(e) =>
                 setFormData({ ...formData, name: e.target.value })
               }
-              className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 focus:border-sky-600 focus:outline-none focus:ring-1 focus:ring-sky-600"
+              className={inputStyles}
               placeholder="Votre nom"
             />
           </div>
@@ -69,7 +72,7 @@ export default function ContactForm() {
               onChange={(e) =>
                 setFormData({ ...formData, email: e.target.value })
               }
-              className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 focus:border-sky-600 focus:outline-none focus:ring-1 focus:ring-sky-600"
+              className={inputStyles}
               placeholder="votre@email.com"
             />
           </div>
@@ -85,7 +88,7 @@ export default function ContactForm() {
             onChange={(e) =>
               setFormData({ ...formData, subject: e.target.value })
             }
-            className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 focus:border-sky-600 focus:outline-none focus:ring-1 focus:ring-sky-600"
+            className={inputStyles}
             placeholder="Saut en tandem, stage PAC..."
           />
         </div>
@@ -100,7 +103,7 @@ export default function ContactForm() {
             onChange={(e) =>
               setFormData({ ...formData, message: e.target.value })
             }
-            className="w-full resize-none rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 focus:border-sky-600 focus:outline-none focus:ring-1 focus:ring-sky-600"
+            className={`${inputStyles} resize-none`}
             placeholder="Votre message..."
           />
         </div>
@@ -108,7 +111,7 @@ export default function ContactForm() {
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
           type="submit"
-          className="inline-flex items-center gap-2 rounded-full bg-sky-600 px-8 py-4 font-semibold text-white hover:bg-sky-700"
+          className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-indigo-600 px-8 py-4 font-semibold text-white shadow-lg shadow-sky-500/20 hover:shadow-xl hover:shadow-sky-500/30 transition-shadow"
         >
           <Send className="h-5 w-5" />
           Envoyer
