@@ -18,4 +18,6 @@ Lyon Parachutisme — a Next.js 16 website built with React 19, TypeScript, and 
 - **Next.js App Router** — all routes live under `app/`
 - **Styling** — Tailwind CSS v4 via `@tailwindcss/postcss` plugin (configured in `postcss.config.mjs`)
 - **Path aliases** — `@/*` maps to the project root (configured in `tsconfig.json`)
-- **Fonts** — Geist Sans and Geist Mono loaded via `next/font/google` in `app/layout.tsx`
+- **Fonts** — Sora (headings, `--font-heading`) and Inter (body, `--font-body`) loaded via `next/font/google` in `app/layout.tsx`
+- **Design** — Light theme (white background), sky-600 (#0284c7) accent color, dark hero sections with background images, dark footer (gray-900)
+- **Images** — Static images in `public/images/` (hero backgrounds, service cards, aircraft)
