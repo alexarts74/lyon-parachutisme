@@ -16,26 +16,27 @@ interface HeroSectionProps {
 }
 
 function FloatingParticles() {
-  const [prefersReduced, setPrefersReduced] = useState(false);
+  const [particles, setParticles] = useState<
+    { id: number; size: number; left: string; delay: number; duration: number; opacity: number }[]
+  >([]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setPrefersReduced(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setPrefersReduced(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
+    if (mq.matches) return;
+
+    setParticles(
+      Array.from({ length: 10 }, (_, i) => ({
+        id: i,
+        size: Math.random() * 6 + 2,
+        left: `${Math.random() * 100}%`,
+        delay: Math.random() * 8,
+        duration: Math.random() * 10 + 12,
+        opacity: Math.random() * 0.1 + 0.05,
+      }))
+    );
   }, []);
 
-  if (prefersReduced) return null;
-
-  const particles = Array.from({ length: 10 }, (_, i) => ({
-    id: i,
-    size: Math.random() * 6 + 2,
-    left: `${Math.random() * 100}%`,
-    delay: Math.random() * 8,
-    duration: Math.random() * 10 + 12,
-    opacity: Math.random() * 0.1 + 0.05,
-  }));
+  if (particles.length === 0) return null;
 
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
