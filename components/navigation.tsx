@@ -22,6 +22,7 @@ const navLinks = [
     ],
   },
   { label: "Brevets", href: "/brevets-et-disciplines" },
+  { label: "Ça saute ?", href: "/ca-saute" },
   { label: "Contact", href: "/contact" },
 ];
 
